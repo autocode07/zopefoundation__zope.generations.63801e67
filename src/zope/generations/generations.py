@@ -439,47 +439,11 @@ def evolve(db, how=EVOLVE):
             with transaction.manager as tx:
                 generation = generations.get(key)
 
-                if generation == manager.generation:
-                    logger.debug('%s/%s: up-to-date at generation %s',
-                                 db_name, key, generation)
-                    continue
-
-                if generation is None:
-                    # This is a new database, so no old data
-
-                    if IInstallableSchemaManager.providedBy(manager):
-                        try:
-                            tx.note('%s: running install generation'
-                                    % key)
-                            logger.info("%s/%s: running install generation",
-                                        db_name, key)
-                            manager.install(context)
-                        except:
-                            logger.exception("%s/%s: failed to run install",
-                                             db_name, key)
-                            raise
-
-                    generations[key] = manager.generation
-                    continue
-
             if generation > manager.generation:
                 logger.error('%s/%s: current generation too high (%d > %d)',
                              db_name, key,
                              generation, manager.generation)
                 raise GenerationTooHigh(generation, key, manager.generation)
-
-            if generation < manager.minimum_generation:
-                if how == EVOLVENOT:
-                    logger.error('%s/%s: current generation too low '
-                                 '(%d < %d) but mode is %s',
-                                 db_name, key,
-                                 generation, manager.minimum_generation,
-                                 how)
-                    raise GenerationTooLow(
-                        generation, key, manager.minimum_generation)
-            else:
-                if how != EVOLVE:
-                    continue
 
             if how == EVOLVEMINIMUM:
                 target = manager.minimum_generation
