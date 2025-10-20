@@ -119,6 +119,14 @@ class SchemaManager(object):
 
        """
 
+    def evolve(self, context, generation):
+        """Evolve a database to reflect software/schema changes."""
+        name = "%s.evolve%d" % (self.package_name, generation)
+
+        evolver = __import__(name, {}, {}, ['*'])
+
+        evolver.evolve(context)
+
     def __init__(self, minimum_generation=0, generation=0, package_name=None):
         if generation < minimum_generation:
             raise ValueError("generation is less than minimum_generation",
@@ -134,14 +142,6 @@ class SchemaManager(object):
         self.minimum_generation = minimum_generation
         self.generation = generation
         self.package_name = package_name
-
-    def evolve(self, context, generation):
-        """Evolve a database to reflect software/schema changes."""
-        name = "%s.evolve%d" % (self.package_name, generation)
-
-        evolver = __import__(name, {}, {}, ['*'])
-
-        evolver.evolve(context)
 
     def install(self, context):
         """Evolve a database to reflect software/schema changes."""
