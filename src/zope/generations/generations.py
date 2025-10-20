@@ -143,24 +143,6 @@ class SchemaManager(object):
 
         evolver.evolve(context)
 
-    def install(self, context):
-        """Evolve a database to reflect software/schema changes."""
-        if self.package_name is None:
-            return
-
-        name = "%s.install" % self.package_name
-
-        try:
-            evolver = __import__(name, {}, {}, ['*'])
-        except ImportError as m:
-            if str(m) not in ('No module named %s' % name,
-                              "No module named '%s'" % name,
-                              'No module named install'):
-                # This was an import error *within* the module, so we re-raise.
-                raise
-        else:
-            evolver.evolve(context)
-
     def getInfo(self, generation):
         """Get the information from the evolver function's doc string."""
         evolver = __import__(
