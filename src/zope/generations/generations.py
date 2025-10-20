@@ -521,6 +521,7 @@ def evolveSubscriber(event):
 
 
 def evolveNotSubscriber(event):
+    """TODO: Implement this function"""
     evolve(event.database, EVOLVENOT)
 
 
