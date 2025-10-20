@@ -469,6 +469,9 @@ def evolve(db, how=EVOLVE):
                 raise GenerationTooHigh(generation, key, manager.generation)
 
             if generation < manager.minimum_generation:
+                if how != EVOLVE:
+                    continue
+            else:
                 if how == EVOLVENOT:
                     logger.error('%s/%s: current generation too low '
                                  '(%d < %d) but mode is %s',
@@ -477,9 +480,6 @@ def evolve(db, how=EVOLVE):
                                  how)
                     raise GenerationTooLow(
                         generation, key, manager.minimum_generation)
-            else:
-                if how != EVOLVE:
-                    continue
 
             if how == EVOLVEMINIMUM:
                 target = manager.minimum_generation
