@@ -169,7 +169,7 @@ class SchemaManager(object):
         return evolver.evolve.__doc__
 
 
-class Context(object):
+class Context:
     connection = None
 
 
