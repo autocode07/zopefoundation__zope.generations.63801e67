@@ -27,7 +27,7 @@ generations_key = 'zope.generations'
 
 
 @zope.interface.implementer(IInstallableSchemaManager)
-class SchemaManager(object):
+class SchemaManager():
     """Schema manager
 
        Schema managers implement `IInstallableSchemaManager` using
