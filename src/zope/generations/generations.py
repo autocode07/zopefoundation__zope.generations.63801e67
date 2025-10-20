@@ -148,8 +148,6 @@ class SchemaManager(object):
         if self.package_name is None:
             return
 
-        name = "%s.install" % self.package_name
-
         try:
             evolver = __import__(name, {}, {}, ['*'])
         except ImportError as m:
