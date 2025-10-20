@@ -516,8 +516,8 @@ def evolve(db, how=EVOLVE):
         conn.close()
 
 
-def evolveSubscriber(event):
-    evolve(event.database, EVOLVE)
+def evolveNotSubscriber(event):
+    evolve(event.database, EVOLVENOT)
 
 
 def evolveNotSubscriber(event):
